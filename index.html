@@ -180,7 +180,7 @@ function garment(i,s,c,alt){
  const animeTee=isAnime(i),liminal=data[i][1]==='Liminal'
  const stacked=animeTee&&/stacked$/.test(handles[i])
  const width=front?(animeTee?203:208):liminal?Math.min(460,656*art.ratio):Math.min(stacked?400:456,546*art.ratio)
- const top=front?(animeTee?373:409):liminal?266:stacked?305:289
+ const top=front?373:liminal?266:stacked?305:289
  const base='Collections/Store/Blue Hour/'
  const cloth=base+(mist?3:1)+'.png',tee=front?cloth:base+(mist?7:5)+'.png'
  const css="--tee:url('"+tee+"');--cloth:url('"+cloth+"');--width:"+width/12+"%;--left:"+(600-width/2)/12+"%;--top:"+top/12+"%"
