@@ -154,13 +154,14 @@ for(const r of anime){
 }
 // Append new designs to preserve numeric bag keys.
 const animeEnd=data.length
-const isAnime=i=>i>=animeStart && i<animeEnd
+const isAnime=i=>i>=animeStart && i<animeEnd || data[i]?.[2]==='Chrollo-01'
 for(const name of ['Lifeline','Tether','Fracture']){
 
  const src='Collections/ShopDetails/L26-'+name+'-Black-Back.webp'
  data.push([name,'Liminal',src,src,50])
  stories.push({Lifeline:'A red thread runs through a collage of open mouths.',Tether:'Red threads cross a sidelong glance and stretch between two hands.',Fracture:'A doubled eye looks out above a portrait split into horizontal strips.'}[name])
 }
+data.push(['Chrollo · Requiem','HxH','Chrollo-01']);stories.push("Chrollo Lucilfer • SPECIALIST. REQUIEM in stacked lettering on the back.")
 const teeName=n=>n==='White Phantom'?'Frostbite':n
 function hero(step){const ids=data.map((_,i)=>i).filter(i=>groupFor(i)===filter); const pos=(Math.max(0,ids.indexOf(index))+step+ids.length)%ids.length; index=ids[pos];let d=data[index];art.alt=teeName(d[0])+" collection artwork";art.src=window.shopArt[handles[index]+'-Black-Back'].src;art.style.objectPosition='center '+d[4]+'%';titleText.textContent=teeName(d[0]);num.textContent=String(pos+1).padStart(2,'0')+' / '+String(ids.length).padStart(2,'0')}
 
@@ -178,7 +179,7 @@ function garment(i,s,c,alt){
  const art=window.shopArt?.[handles[i]+'-'+(mist?'MoonMist':'Black')+'-'+s]
  if(!art)return '<img src="'+pic(i,s,c)+'" alt="'+alt+'">'
  const animeTee=isAnime(i),liminal=data[i][1]==='Liminal'
- const stacked=animeTee&&/stacked$/.test(handles[i])
+ const stacked=animeTee&&/(stacked|chrollo-requiem)$/.test(handles[i])
  const width=front?(animeTee?203:208):liminal?Math.min(460,656*art.ratio):Math.min(stacked?400:456,546*art.ratio)
  const top=front?373:liminal?266:stacked?305:289
  const base='Collections/Store/Blue Hour/'
@@ -213,7 +214,7 @@ function render(){
  syncColors()
 saved.textContent='♡ Saved ('+fav.size+')'
 bag.textContent='Bag ('+Object.values(cart).reduce((a,b)=>a+b,0)+')'
-collection.textContent=filter==='All'?'BLOOM · 06':filter==='Liminal'?'LIMINAL · 09':filter==='DemonSlayer'?'DEMON SLAYER · 13':filter==='HxH'?'HUNTER × HUNTER · 08':'Saved tees'
+collection.textContent=filter==='All'?'BLOOM · 06':filter==='Liminal'?'LIMINAL · 09':filter==='DemonSlayer'?'DEMON SLAYER · 13':filter==='HxH'?'HUNTER × HUNTER · 09':'Saved tees'
 grid.innerHTML=data.map(([n],i)=>inCollection(i)?`<article>${shot(i,side,'openItem('+i+')')}<button aria-label="Save ${teeName(n)}" class="heart ${fav.has(n)?'red':''}" onclick="toggle(${i})">${fav.has(n)?'♥':'♡'}</button><div class=row><a class=name href="${urlFor(i)}" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey){event.preventDefault();openItem(${i})}">${teeName(n)} Tee</a><b>$${unitPrice}</b></div>${swatches(i)}</article>`:'').join('')||`<p>Tap a heart to save a tee. <button onclick="filterBy(\'All\')">Browse BLOOM →</button></p>`}
 function show(h,s){heading.textContent=h;detail.innerHTML=s;if(!modal.open)modal.showModal();modal.scrollTop=0}
 function openItem(i){navigate(urlFor(i))}
